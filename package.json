@@ -1,0 +1,20 @@
+{
+  "name": "gaston",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup:python": "uv venv .venv && uv pip install -r garmin-service/requirements.txt",
+    "dev:backend": "npm --workspace backend run dev",
+    "dev:frontend": "npm --workspace frontend run dev",
+    "test": "npm --workspaces test && .venv/bin/python -m pytest garmin-service/tests",
+    "lint": "npm --workspaces run lint"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "devDependencies": {
+    "eslint": "^9.39.1"
+  }
+}
